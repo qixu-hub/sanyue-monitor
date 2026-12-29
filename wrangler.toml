@@ -1,0 +1,21 @@
+name = "sanyue-monitor"
+main = "backend/src/index.ts"
+compatibility_date = "2025-03-10"
+compatibility_flags = ["nodejs_compat"]
+
+minify = true # 生产环境压缩代码
+
+# 添加定时触发器，每分钟执行一次监控检查
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+# Cloudflare 部署按钮会写入新数据库的信息；GitHub Actions 使用仓库密钥。
+database_name = "lunaprobe-db"
+database_id = "09fbd7f2-0b23-42ff-b934-f8e6a24c63c5"
+
+[assets]
+binding = "ASSETS"
+directory = "frontend/dist"
+not_found_handling = "single-page-application"
